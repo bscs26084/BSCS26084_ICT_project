@@ -1,0 +1,110 @@
+Shahzil Choudhary
+BSCS26084
+
+Task 1: Create your GitHub repository
+What I did: I signed in to GitHub and created a repository for ict project, I added a README file
+Settings or values used: naming the repository : bscs26084_ICT_project
+Problems and fixes : none
+Result: the repository was created
+
+
+Task 2: Create a text file for API keys
+What I did: I created a text file named api_keys.txt to keep the API details needed for Groq, Pinecone and Cloudflare
+Settings or values used: File name: api_keys.txt, It contains the Groq API key, Pinecone API key, Cloudflare API token and Cloudflare Account ID
+Problems and fixes: None
+Result: The API details were saved in one text file. I will not upload this file to GitHub
+
+Task 3: Create a Groq account and get an API key
+What I did: I signed in to my Groq using my uni email , opened API Keys and created an API key for the chatbot. I saved it in api_keys.txt
+Settings or values used: used  Groq To generate the chatbot answers. The actual API key is not written here
+Problems and fixes: None.
+Result: I got a Groq API key for the notebook
+
+Task 4: Create a Pinecone account and get an API key
+What I did: I signed in to Pinecone usning uni email account, opened API Keys and saved an API key in api_keys.txt
+Settings or values used: Website: used Pinecone 1024 Metric the actual API key is not written here
+Problems and fixes: None
+Result: I got a Pinecone API key
+
+Task 5: Create a Cloudflare account and get Account ID and API token
+What I did: I signed in to Cloudflare using my uni email, opened Workers AI, created an API token and copied my Account ID. I saved these details in api_keys.txt
+Settings or values used: Website: Cloudflare Workers AI. Embedding model: @cf/baai/bge-large-en-v1.5. Embedding dimensions: 1024. The actual token and Account ID are not written here
+Problems and fixes: None
+Result: I got the Cloudflare details needed to create embeddings
+
+Task 6: Open the notebook and set up the connections
+What I did: I opened PDF_Chatbot.ipynb in Google Colab and saved a copy in Google Drive. 
+And then i  opened that copy and renamed it bscs26084_ICT_Lab13 as instructed
+I added my Cloudflare, Pinecone and Groq details in the notebook and checked the embedding model.
+Settings or values used: Notebook name: bscs26084_ICT_Lab13.ipynb. Embedding model: @cf/baai/bge-large-en-v1.5. Embedding dimensions: 1024
+Problems and fixes: None.
+Result: The notebook was connected to Cloudflare, Pinecone and Groq.
+
+Task 7: Pass the PDF and create the embeddings
+What I did: I uploaded the Grokking Deep Learning PDF in Colab. The notebook extracted its text, divided it into chunks, created embeddings using Cloudflare and uploaded the chunks to Pinecone.
+Settings or values used: PDF: Grokking Deep Learning. chunk_size=500,  chunk_overlap=50. Index name: bscs26084-chunk500. Number of chunks: 1253. Embedding dimensions: 1024.
+Problems and fixes: during testing i had to delete the index using a temporary code and i also changed my code so that i also need to add only the 
+Result: 1253 text chunks and embeddings were created and stored in Pinecone.
+
+Task 8: Write my own system prompt
+What I did: I replaced the reminder text in the Groq section with my own system prompt. It tells the chatbot what to do, how to use the PDF chunks, what to do when the answer is not in the PDF and how to write its answers.
+Settings or values used: 
+
+My system prompt was:
+You are a RAG based chatbot. your job is answering the questions asked to you accurately each time using the chunks from the pdf
+
+Use only the chunks relevant to the question to answer the questions asked to you,
+
+if you do not have the answer in the chunks dont guess the answer just tell the person asking the question that you cannot answer this question
+
+also make sure u dont say stuff like “using the context provided to me”
+
+Keep the length short for simple questions ( 25 to 100 words)
+
+and detailed for complicated questions ( 100 to 1500 words )
+
+The tone should be professional And the response should be formatted sequentially
+Problems and fixes: None
+Result: My system prompt was added to the chatbot
+
+Task 9: Create three indexes with different chunk settings
+What I did: I created three Pinecone indexes using different chunk sizes and overlaps. I changed the chunk settings, created each index and uploaded its chunks.
+Settings or values used:
+Setup A: chunk_size=200, chunk_overlap=20, index=bscs26084-chunk501, number of chunks=3288, embedding dimensions=1024.
+Setup B: chunk_size=500, chunk_overlap=50, index=bscs26084-chunk500, number of chunks=1253, embedding dimensions=1024.
+Setup C: chunk_size=1000, chunk_overlap=100, index=bscs26084-chunk502, number of chunks=638, embedding dimensions=1024.
+Problems and fixes: Had to keep generating new API keys for cloudfare due to the 10k token limit per day.
+Result: All three indexes were created and the chunks and embeddings were uploaded to Pinecone
+
+Task 10: Test all three indexes with the same question
+What I did: I selected each Pinecone index, ran the Groq section and launched the chatbot. I asked the same question for all three setups and saved the answers.
+Settings or values used: Question: what is machine learning
+Setup A: chunk_size=200, chunk_overlap=20, index=bscs26084-chunk501, number of chunks=3288.
+Answer: Machine learning is a subfield of computer science that teaches computers to learn patterns from data. It involves supervised learning—where a model learns to map inputs to known outputs—and unsupervised learning, where it discovers structure in unlabeled data. Most machine-learning work trains a supervised classifier that generalizes from an input dataset to new examples.
+
+Setup B: chunk_size=500, chunk_overlap=50, index=bscs26084-chunk500, number of chunks=1253.
+Answer: Machine learning is a field of computer science in which computers are taught to learn patterns and perform tasks without explicit programming. It encompasses both supervised learning—predicting one dataset from another—and unsupervised learning—discovering structure in data. The goal is for machines to observe data, identify patterns, and imitate or generalize those patterns to new, unseen situations.
+
+Setup C: chunk_size=1000, chunk_overlap=100, index=bscs26084-chunk502, number of chunks=638.
+Answer: Machine learning is a subfield of computer science in which machines acquire the ability to perform tasks without explicit programming. By observing patterns in data, a machine learns to imitate those patterns either directly (supervised learning) or indirectly (unsupervised learning), enabling it to transform input data into valuable output predictions.
+
+Problems and fixes: i asked question what is machine learning because that topic is related to Grokking Deep Learning.
+Result: All three setups answered the question. Setup A gave the most detailed answer. Setup B also explained both types of learning and mentioned new situations. Setup C gave the shortest and more general answer. I noticed that the small chunks gave a more detailed answer, while the large chunks gave a shorter answer. None of the three setups said that it could not find the answer to this test question.
+
+Task 11: Clean the notebook before sharing
+What I did: I removed all my API KEYS and replaced them with the given titles
+Settings or values used: I need to replace the real Pinecone, Groq and Cloudflare details with the placeholders given in the lab and check that no keys appear in the cell outputs.
+Problems and fixes: None
+Result: I still need to clean and download the notebook before uploading it.
+
+Task 12: Keep a log file
+What I did: I created this text file to write down the work I did for Lab 13.
+Settings or values used: File name: bscs26084_ICT_log.txt. I included the work for the accounts, notebook, system prompt, three chunk setups and chatbot testing. I did not write any API keys in this file.
+Problems and fixes: None.
+Result: The log is created
+
+Task 13: Push my work to GitHub
+What I did: pushed it on Github
+Settings or values used: I need to upload these three files to my GitHub repository bscs26084_ICT_Lab13.ipynb, bscs26084_ICT_Lab13_Report.pdf and bscs26084_ICT_log.txt. I must not upload api_keys.txt.
+Problems and fixes: None .
+Result : done
