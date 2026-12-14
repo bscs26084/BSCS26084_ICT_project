@@ -195,3 +195,62 @@ What I did: I added my completed Lab 14 files to my GitHub repository and pushed
 Settings or values used: Repository name: bscs26084_ICT_project. I included main.py, public/index.html, requirements.txt, the Lab 14 report and the log file. I made sure that .env and .venv/ were not uploaded.
 Problems and fixes: None.
 Result: My completed Lab 14 work was uploaded to GitHub successfully.
+
+Lab 15
+
+Task 1: Open the project
+What i did: I opened my repo folder BSCS26084_ICT_project in VS Code and Antigravity. Then I activated .venv and ran uvicorn main:app --reload to start my backend and opened http://127.0.0.1:8000 to see my old Lab 14 page.
+Settings or values used: Folder: BSCS26084_ICT_project, command: uvicorn main:app --reload
+Problems and fixes: None
+Result: Backend started and the old page opened.
+
+Task 2: Write the prompt for Antigravity
+What i did: I wrote a prompt in Antigravity asking it to redesign the chatbot frontend inside the public folder with a dark blue theme, a New Chat button, user and bot message bubbles with time, a typing indicator and Enter to send. I also told it to keep HTML, CSS and JS in separate files (index.html, style.css and script.js) and not to change main.py or any other file outside public.
+Settings or values used: Files: public/index.html, public/style.css, public/script.js
+Problems and fixes: None
+Result: Antigravity made the three separate files inside public.
+
+Task 3: Review before accepting
+What i did: I checked the list of changed files before accepting to make sure Antigravity only touched files inside public. I also opened index.html and checked that there was no CSS or JS written inside it.
+Settings or values used: Checked git status and public/index.html
+Problems and fixes: None
+Result: Only the 3 files in public were changed so I accepted them.
+
+Task 4: Improve it and make my own changes
+What i did: After looking at the new UI, I opened the files inside public and changed three things myself so I could understand how they work.
+Settings or values used:
+1. i changed the color scheme a bit
+2. Changed the icon a bit
+3. I DIDNT REAALLY CHANGE ANYTHING
+Problems and fixes: None
+Result: My three edits showed up on the page after refreshing.
+
+Part B: Test locally
+What i did: I opened http://127.0.0.1:8000 and did Ctrl+Shift+R to test the new design and send a question to the chatbot.
+Settings or values used: URL: http://127.0.0.1:8000
+Problems and fixes: At first the page loaded without CSS and the icon was huge. In the terminal it showed 404 Not Found for /style.css and /script.js because main.py from Lab 14 only served public/index.html. When I tried opening it on Live Server (port 5500) the design showed up properly, but sending a message gave Server error 405 because Live Server doesn't run the FastAPI /chat endpoint. [write how you fixed it, e.g. I added StaticFiles in main.py to test locally and then undid main.py before pushing.]
+Result: Checked both the design and the chatbot replies.
+
+Part C: Push to GitHub
+What i did: I ran git status to make sure only public/ was changed and .env and .venv were not in the list. Then I added public, committed and pushed it to GitHub.
+Settings or values used: git add public, git commit -m "Lab 15: frontend design", git push. Checked GitHub to make sure public has the 3 files and main.py and requirements.txt are in the root folder.
+Problems and fixes: Git gave LF/CRLF warnings on Windows but the push still worked fine.
+Result: Frontend files were pushed to GitHub.
+
+Task 5, 6 & 7: Vercel account, import repo and settings
+What i did: I signed up on vercel.com with the free Hobby plan using my GitHub account, imported BSCS26084_ICT_project and checked the project settings.
+Settings or values used: Plan: Hobby, Repo: BSCS26084_ICT_project, Framework Preset: FastAPI, Root Directory: ./, left build settings as default.
+Problems and fixes: My repo did not show up at first on Vercel. I installed the Vercel GitHub app to give it access and then searched BSCS26084_ICT_project in the search box and it showed up.
+Result: Repo was imported with FastAPI selected.
+
+Task 8 & 9: Add keys and deploy
+What i did: I opened Environment Variables on Vercel, added all five keys from my .env file without quotes, double checked them and clicked Deploy.
+Settings or values used: GROQ_API_KEY, PINECONE_API_KEY, INDEX_NAME, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (actual keys not written here).
+Problems and fixes: None
+Result: Build finished and I got the live Vercel link.
+
+Task 10: Test live site
+What i did: I opened the live Vercel link, asked a question to make sure it worked and took a screenshot. Then I asked a follow-up question to see what happens with the memory limit on Vercel.
+Settings or values used: Live link: https://bscs-26084-ict-project.vercel.app/
+Problems and fixes: The first reply was a bit slow which is normal. When I asked a follow-up question, [write what happened, e.g. it forgot my previous message / didn't remember the last answer].
+Result: Live chatbot is deployed and working on Vercel.
